@@ -1,6 +1,0 @@
-services:
-  web:
-    build: .
-    container_name: Servidor
-    ports:
-      - 8081:80

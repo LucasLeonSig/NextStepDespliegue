@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+  --bg:        #0A0A0B;
+  --bg2:       rgba(18, 18, 22, 0.95);
+  --bg3:       rgba(28, 28, 34, 0.95);
+  --bg4:       rgba(44, 44, 52, 0.90);
+  --sep:       rgba(255, 255, 255, 0.08);
+  --label:     #FAFAFA;
+  --label2:    rgba(250, 250, 250, 0.65);
+  --label3:    rgba(250, 250, 250, 0.35);
+  --blue:      #3b82f6;
+  --green:     #10b981;
+  --orange:    #f59e0b;
+  --red:       #ef4444;
+  --yellow:    #fbbf24;
+  --purple:    #8b5cf6;
+  --teal:      #14b8a6;
+  --touch:     56px;
+  --radius:    24px;
+  
+  /* Glass tokens */
+  --glass-bg:   rgba(18, 18, 22, 0.75);
+  --glass-bd:   rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%; width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--label);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.02em;
+}
+
+/* ── Safe area helpers ─────────────────────────────────────── */
+.pt-safe { padding-top:    env(safe-area-inset-top,    0px); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pl-safe { padding-left:   env(safe-area-inset-left,   0px); }
+.pr-safe { padding-right:  env(safe-area-inset-right,  0px); }
+
+/* ── Frosted glass ─────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  box-shadow: 0 10px 34px rgba(0,0,0,0.35);
+  border-bottom: 0.5px solid var(--glass-bd);
+}
+.glass-dark {
+  background: rgba(10,10,12,0.96);
+  backdrop-filter: blur(40px) saturate(220%);
+  -webkit-backdrop-filter: blur(40px) saturate(220%);
+  border: 0.5px solid var(--glass-bd);
+}
+/* back-compat */
+.ios-glass {
+  background: rgba(22,22,24,0.92);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+
+/* ── Tab bar ───────────────────────────────────────────────── */
+.tabbar, .ios-tabbar {
+  background: rgba(12,12,14,0.96);
+  backdrop-filter: blur(38px) saturate(220%);
+  -webkit-backdrop-filter: blur(38px) saturate(220%);
+  border-top: 0.5px solid rgba(84,84,88,0.32);
+  box-shadow: 0 -10px 36px rgba(0,0,0,0.45);
+}
+
+/* ── Scrollable ────────────────────────────────────────────── */
+.ios-scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  overflow-y: auto;
+}
+.ios-scroll::-webkit-scrollbar { display: none; }
+
+/* ── Press feedback ────────────────────────────────────────── */
+.pressable, .ios-pressable {
+  transition: transform 0.11s ease, opacity 0.11s ease;
+  cursor: pointer; user-select: none;
+}
+.pressable:active, .ios-pressable:active {
+  transform: scale(0.94); opacity: 0.80;
+}
+
+/* ── Minimum touch target ──────────────────────────────────── */
+button { min-height: 48px; }
+.touch-target { min-height: var(--touch); min-width: var(--touch); }
+
+/* ── FAB ───────────────────────────────────────────────────── */
+.fab {
+  width: 60px; height: 60px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--blue), #60a5fa);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fab:active {
+  transform: scale(0.94);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+@keyframes taxiPulse {
+  0%, 100% { box-shadow: 0 0 0 8px rgba(10,132,255,0.18), 0 4px 20px rgba(0,0,0,0.55); }
+  50%       { box-shadow: 0 0 0 16px rgba(10,132,255,0.06), 0 4px 20px rgba(0,0,0,0.55); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.45; transform: scale(0.82); }
+}
+
+/* ── Skeleton loading ──────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg, var(--bg3) 25%, var(--bg4) 50%, var(--bg3) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 10px;
+}
+
+/* ── Pull-up tray ──────────────────────────────────────────── */
+.tray {
+  border-radius: 26px 26px 0 0;
+  background: rgba(20,20,22,0.98);
+  box-shadow: 0 -2px 48px rgba(0,0,0,0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 0.5px solid rgba(84,84,88,0.35);
+}
+.tray-handle {
+  width: 38px; height: 5px;
+  background: var(--bg4);
+  border-radius: 3px;
+  margin: 0 auto;
+}
+
+/* ── MapLibre overrides ────────────────────────────────────── */
+.maplibregl-map { height: 100%; width: 100%; }
+.maplibregl-ctrl-bottom-right { bottom: 80px !important; right: 16px !important; }
+.maplibregl-ctrl-group {
+  background: rgba(18,18,20,0.94) !important;
+  border: 0.5px solid rgba(84,84,88,0.45) !important;
+  border-radius: 16px !important; overflow: hidden;
+  backdrop-filter: blur(20px) !important;
+}
+.maplibregl-ctrl-group button {
+  background: transparent !important;
+  width: 44px !important; height: 44px !important;
+}
+.maplibregl-popup-content {
+  background: rgba(18,18,20,0.98) !important;
+  border: 0.5px solid rgba(84,84,88,0.45) !important;
+  border-radius: 18px !important;
+  color: #fff !important;
+  padding: 14px 16px !important;
+  font-family: -apple-system, sans-serif;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.55) !important;
+}
+.maplibregl-popup-tip { border-top-color: rgba(18,18,20,0.98) !important; }
+.maplibregl-popup-close-button {
+  color: rgba(235,235,245,0.6) !important;
+  font-size: 20px !important;
+  padding: 4px 10px !important;
+}
+
+/* ── Input reset ───────────────────────────────────────────── */
+input::placeholder { color: rgba(235,235,245,0.3); }
+input:focus { outline: none; }
+
+/* ── Swiper pagination (Stats) ────────────────────────────── */
+.swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: rgba(235,235,245,0.28) !important;
+  opacity: 1 !important;
+  transition: all 0.2s ease;
+}
+
+.swiper-pagination-bullet-active {
+  width: 22px !important;
+  border-radius: 999px !important;
+  background: var(--blue) !important;
+}
