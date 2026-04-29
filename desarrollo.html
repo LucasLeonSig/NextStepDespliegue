@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variables y Desarrollo | NextStep.ai - Modelo Predictivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="desarrollo-page">
+
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+        <div class="logo">
+            <a href="index.html" aria-label="Ir al inicio">NextStep<span class="dot">.</span><span class="ai-text">ai</span></a>
+        </div>
+        
+        <button class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+        
+        <div class="nav-links">
+            <a href="index.html" aria-label="Ir al inicio">Inicio</a>
+            <a href="contexto.html" aria-label="Ver contexto y análisis">Contexto</a>
+            <a href="propuesta.html" aria-label="Ver nuestra propuesta">Propuesta</a>
+            <a href="mercado.html" aria-label="Análisis de mercado">Mercado</a>
+            <a href="desarrollo.html" class="active" aria-current="page">Variables predictivas</a>
+            <a href="escalado.html" aria-label="Propuesta de desarrollo y escalado">Escalado</a>
+            <a href="index.html#features" aria-label="Ver mapas interactivos">Mapas</a>
+            <a href="index.html#calculator" aria-label="Usar calculadora de ganancias">Calculadora</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="page-header-content hidden">
+                <span class="badge" role="text">MODELO & ROADMAP</span>
+                <h1>Variables Predictivas y <span class="highlight">Límites</span></h1>
+                <p class="lead">Qué variables alimentan el modelo, qué límites imponemos y cómo planificamos el escalado del producto.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-section" id="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <aside class="content-sidebar" role="complementary">
+                    <nav class="content-nav" aria-label="Navegación de contenido">
+                        <a href="#variables" class="nav-item active" aria-current="section">Variables y límites</a>
+                        <a href="#vehiculos" class="nav-item">4.1 Vehículos</a>
+                        <a href="#meteo" class="nav-item">4.2 Meteorología</a>
+                        <a href="#mta" class="nav-item">4.3 Incidencias (MTA)</a>
+                        <a href="#latente" class="nav-item">4.4 Demanda latente</a>
+                        <a href="#propinas" class="nav-item">4.5 Propinas</a>
+                        <a href="#nba" class="nav-item">4.6 Impacto NBA</a>
+                        <a href="#trafico" class="nav-item">4.7 Tráfico</a>
+                        <a href="#citas" class="nav-item">Citas</a>
+                    </nav>
+                </aside>
+
+                <div class="content-main" role="main">
+
+                    <article id="variables" class="content-article hidden">
+                        <div class="article-header">
+                            <h2>4. Variables predictivas y límites del modelo</h2>
+                            <p class="article-subtitle">Señales exógenas, jerarquía de fiabilidad y control del riesgo</p>
+                        </div>
+
+                        <div class="article-content">
+                            <p class="lead-text">El sistema integra múltiples variables críticas que permiten anticipar la demanda de manera localizada y racional. Entre ellas se incluyen condiciones meteorológicas (con especial énfasis en lluvia intensa), eventos deportivos y culturales, interrupciones del transporte público, patrones residenciales de concentración poblacional, probabilidad de destino por zona de origen, duración y coste medio de trayectos entre zonas, y tiempos de desplazamiento asociados.</p>
+
+                            <div class="insight-box">
+                                <h4>Límite de seguridad económico</h4>
+                                <p>El principio operativo es conservador: <strong>los incentivos nunca superan el valor esperado de la demanda</strong>. Esto protege la rentabilidad ante incertidumbre local y evita subsidios ineficientes.</p>
+                            </div>
+
+                            <div class="problem-box warning">
+                                <h4>Señales robustas vs. señales débiles</h4>
+                                <p>Las señales predictivas se jerarquizan por fiabilidad. Priorizamos indicadores sólidos (lluvia intensa, eventos programados, interrupciones confirmadas del metro), mientras que las señales débiles reciben tratamiento conservador y ajustes dinámicos de incentivos.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="vehiculos" class="content-article hidden">
+                        <div class="article-header">
+                            <h2>4.1. Datos sobre vehículos</h2>
+                            <p class="article-subtitle">TLC + enfoque por zonas (zone‑centric)</p>
+                        </div>
+
+                        <div class="article-content">
+                            <p class="lead-text">La ingesta principal proviene de la NYC Taxi & Limousine Commission (TLC). Aunque el histórico abarca más de una década, acotamos a una ventana móvil de los últimos 24 meses, consolidando un volumen superior a 100 millones de registros. Esta decisión maximiza la relevancia post‑pandemia y captura un ciclo estacional completo sin introducir sesgos históricos obsoletos.</p>
+
+                            <div class="innovation-highlight">
+                                <h4>Arquitectura de predicción</h4>
+                                <p>Evaluaremos dos estrategias: predicción vectorial de toda la ciudad vs. un enfoque <strong>centrado en zonas</strong>. La alta dimensionalidad y la dispersión de los Boroughs exteriores nos llevó a pivotar hacia un modelo zone‑centric con <strong>embeddings espaciales</strong>, capaces de aprender similitudes semánticas (p. ej., Upper East Side vs Upper West Side) sin el coste de una matriz densa global. Probamos ambos enfoques y elegimos el de mayor rendimiento.</p>
+                            </div>
+
+                            <div class="problem-box warning">
+                                <h4>Topología temporal (ciclos)</h4>
+                                <p>La codificación ordinal introduce discontinuidades (23:00 vs 00:00). Para evitar este sesgo, implementaremos <strong>codificación cíclica</strong> (seno/coseno), preservando continuidad diaria y anual y mejorando la detección de transiciones nocturnas y estacionales.</p>
+                            </div>
+
+                            <div class="innovation-highlight">
+                                <h4>Evidencia operativa: estacionalidad y patrones intra‑mes</h4>
+                                <p>Estas visualizaciones justifican que el modelo capture estacionalidad mensual y desviaciones intra‑mes (festivos/cambios de actividad), con especial sensibilidad en diciembre y el arranque del Q1.</p>
+                            </div>
+
+                            <div class="features-grid" aria-label="Gráficos de series temporales">
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>📅 Pickups de taxis por mes</h3>
+                                        <span class="map-tag taxi-tag">taxis_mes</span>
+                                    </div>
+                                    <div id="chart-taxis-mes" style="width: 100%; height: 420px;"></div>
+                                    <p class="map-caption">Estacionalidad mensual (proxy de ciclo socioeconómico): útil para calibrar predicción y evitar sesgos por meses atípicos.</p>
+                                </div>
+
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>🗓️ Media diaria en Diciembre</h3>
+                                        <span class="map-tag uber-tag">retention_dia_taxis</span>
+                                    </div>
+                                    <div id="chart-retencion-dia-taxis" style="width: 100%; height: 420px;"></div>
+                                    <p class="map-caption">Patrón trifásico en diciembre: subida pre‑Navidad, ruptura alrededor del día 25 y ajuste posterior (fatiga de consumo) que afecta al Q1.</p>
+                                </div>
+                            </div>
+
+                            <div class="insight-box success">
+                                <h4>Conclusión para el modelado</h4>
+                                <ul class="feature-list">
+                                    <li><strong>Estacionalidad:</strong> el modelo debe aprender ciclos anuales sin contaminarse con datos pre‑pandemia</li>
+                                    <li><strong>Eventos de calendario:</strong> días especiales cambian el régimen de demanda y requieren sensibilidad temporal</li>
+                                    <li><strong>Heterogeneidad espacial:</strong> el patrón depende de la zona; no vale una media global</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="meteo" class="content-article hidden">
+                        <div class="article-header">
+                            <h2>4.2. Datos sobre el tiempo</h2>
+                            <p class="article-subtitle">Open‑Meteo + señales lineales y no lineales</p>
+                        </div>
+
+                        <div class="article-content">
+                            <p class="lead-text">Integramos meteorología horaria desde Open‑Meteo. Tras comparar Boroughs, detectamos una homogeneidad atmosférica superior al 95%, lo que justificó unificar la señal en un único nodo “NYC General” y reducir dimensionalidad sin pérdida informativa. El número de filas se alinea con el rango temporal del dataset de vehículos.</p>
+
+                            <div class="predictive-variables">
+                                <h4>Variables integradas</h4>
+                                <div class="variables-grid">
+                                    <div class="variable-card weather">
+                                        <div class="variable-icon">🌡️</div>
+                                        <h5>Temperatura</h5>
+                                        <p>Señal estacional y de confort</p>
+                                    </div>
+                                    <div class="variable-card weather">
+                                        <div class="variable-icon">🌧️</div>
+                                        <h5>Precipitación</h5>
+                                        <p>Señal no lineal (ligera vs extrema)</p>
+                                    </div>
+                                    <div class="variable-card weather">
+                                        <div class="variable-icon">🌬️</div>
+                                        <h5>Viento/Humedad</h5>
+                                        <p>Relación lineal significativa en pickups</p>
+                                    </div>
+                                    <div class="variable-card weather">
+                                        <div class="variable-icon">❄️</div>
+                                        <h5>Nieve</h5>
+                                        <p>Distribución dispersa; señal débil</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="problem-box warning">
+                                <h4>Lluvia: elasticidad variable</h4>
+                                <p>Con lluvia ligera/moderada, los pickups suben; con eventos extremos, la demanda cae por reducción general de movilidad. Esta elasticidad no lineal exige un tratamiento específico en el modelo.</p>
+                            </div>
+
+                            <div class="features-grid" aria-label="Impacto del clima en la demanda">
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>🌧️ Pickups vs lluvia</h3>
+                                        <span class="map-tag taxi-tag">boxplot_pickups_lluvia</span>
+                                    </div>
+                                    <div id="chart-boxplot-lluvia" style="width: 100%; height: 480px;"></div>
+                                    <p class="map-caption">Relación no lineal: aumento con lluvia moderada y caída en episodios extremos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="mta" class="content-article hidden">
+                        <div class="article-header">
+                            <h2>4.3. Incidencias de transporte público (MTA)</h2>
+                            <p class="article-subtitle">Sustitución modal y picos inelásticos</p>
+                        </div>
+
+                        <div class="article-content">
+                            <p class="lead-text">Integramos alertas y estados operativos (delays, cancelaciones, cambios de servicio y mantenimiento planificado) alineándolos temporalmente con el dataset de taxis mediante un ETL ad‑hoc.</p>
+
+                            <div class="innovation-highlight">
+                                <h4>Hallazgo clave</h4>
+                                <p>Las incidencias del transporte público correlacionan positivamente con la demanda de pickups: ante fallos del metro/LIRR se produce una migración inmediata hacia transporte privado, generando picos de demanda inelástica.</p>
+                            </div>
+
+                            <div class="problem-box warning">
+                                <h4>Complemento en tiempo real</h4>
+                                <p>Los feeds GTFS‑Realtime permiten capturar disrupciones operativas actuales, mapear su distribución espacial y mejorar sensibilidad del modelo ante variaciones recientes.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="latente" class="content-article hidden">
+                        <div class="article-header">
+                            <h2>4.4. Análisis de demanda latente</h2>
+                            <p class="article-subtitle">Demanda observada vs. demanda real bajo tensión operativa</p>
+                        </div>
+
+                        <div class="article-content">
+                            <p class="lead-text">Nuestro objetivo es predecir de la mejor forma posible la demanda para así poder estimar el número de vehículos necesarios para cubrirla. Para ello, se introduce el concepto de <strong>demanda latente</strong>, entendida como el volumen de viajes que podrían haberse realizado, pero que no llegaron a materializarse debido a restricciones del sistema, principalmente la falta de oferta disponible.</p>
+
+                            <p>En los datos originales únicamente se observa la <strong>demanda observada</strong>, correspondiente al número de viajes efectivamente realizados. Sin embargo, en situaciones de alta congestión o saturación del sistema, esta demanda observada puede infraestimar la demanda real existente. Por este motivo, resulta necesario aproximar la demanda latente para obtener una visión más completa del comportamiento del mercado.</p>
+
+                            <div class="innovation-highlight">
+                                <h4>Base metodológica</h4>
+                                <p>Como punto de partida se ha tomado el dataset de viajes de VTC, ya que incorpora el momento de petición del viaje. Combinando ese dato con la hora de inicio real del trayecto se obtiene el <strong>tiempo de espera</strong>. Además, se incorpora el <strong>precio del viaje</strong>, dado que las plataformas ajustan tarifas dinámicamente en función del equilibrio oferta‑demanda.</p>
+                            </div>
+
+                            <div class="insight-box">
+                                <h4>Técnica de estimación</h4>
+                                <ul class="feature-list">
+                                    <li>Cálculo de <strong>precio medio por milla</strong> por zona y hora</li>
+                                    <li>Cálculo de <strong>tiempo de espera medio</strong> por zona y hora</li>
+                                    <li>Comparación observación vs. referencia y extracción de <strong>excesos</strong> (solo desviación positiva)</li>
+                                    <li>Construcción de un <strong>factor de saturación</strong> por zona‑momento</li>
+                                    <li>Estimación final: demanda latente = demanda observada × factor de saturación</li>
+                                </ul>
+                            </div>
+
+                            <div class="problem-box warning">
+                                <h4>Restricción de coherencia</h4>
+                                <p>La demanda latente se define para ser siempre <strong>igual o superior</strong> a la demanda observada, evitando infraestimaciones en contextos de saturación.</p>
+                            </div>
+
+                            <p>De este modo, se obtiene una estimación de la demanda total más acorde con las condiciones reales del sistema, lo que permite mejorar la planificación operativa y la asignación eficiente de vehículos.</p>
+                        </div>
+                    </article>
+
+                    <article id="propinas" class="content-article hidden">
+                        <div class="article-header">
+                            <h2>4.5. Análisis de propinas</h2>
+                            <p class="article-subtitle">Rentabilidad relativa y estabilidad del % de tip</p>
+                        </div>
+
+                        <div class="article-content">
+                            <p class="lead-text">Para maximizar ingresos analizamos si la ubicación influye en el valor de las propinas. Tras filtrar distritos con alta demanda, observamos que, aunque los aeropuertos concentran el mayor volumen absoluto, la rentabilidad debe medirse en términos relativos.</p>
+
+                            <div class="innovation-highlight">
+                                <h4>Hallazgo clave</h4>
+                                <p>La propina como porcentaje del total pagado es notablemente estable: ~15% con una desviación estándar muy baja (≈0.23%). Esto convierte el % de tip en una constante fiable para estimar ingresos esperados por zona.</p>
+                            </div>
+
+                            <div class="features-grid" aria-label="Análisis de propinas">
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>💡 Dispersión de propinas</h3>
+                                        <span class="map-tag uber-tag">scatter_propinas</span>
+                                    </div>
+                                    <div id="chart-scatter-propinas" style="width: 100%; height: 420px;"></div>
+                                    <p class="map-caption">Relación entre tip y variables operativas para validar estabilidad del porcentaje.</p>
+                                </div>
+
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>📊 Distribución del % de propina</h3>
+                                        <span class="map-tag taxi-tag">histograma_propinas</span>
+                                    </div>
+                                    <div id="chart-hist-propinas" style="width: 100%; height: 420px;"></div>
+                                    <p class="map-caption">Concentración alrededor del 15% con baja dispersión.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="nba" class="content-article hidden">
+                        <div class="article-header">
+                            <h2>4.6. Análisis del impacto de los partidos de NBA</h2>
+                            <p class="article-subtitle">Efecto evento, elasticidad de la oferta y ventanas de captación</p>
+                        </div>
+
+                        <div class="article-content">
+                            <p class="lead-text">Para garantizar la homogeneidad de la muestra, el análisis se circunscribe a febrero de 2024. Esta selección elimina sesgo estacional vacacional y excluye la fase de Playoffs (dinámica atípica). El estudio se focaliza en dos nodos críticos: <strong>Madison Square Garden</strong> (Manhattan) y <strong>Barclays Center</strong> (Brooklyn), aplicando una metodología de ventanas temporales con grupo de control robusto (días equivalentes sin partido).</p>
+
+                            <div class="card map-card figure-image-card">
+                                <div class="map-header">
+                                    <h3>Ubicación de estadios</h3>
+                                    <span class="map-tag taxi-tag">Contexto espacial</span>
+                                </div>
+                                <img src="images/estadios_nba.png" alt="Ubicación de Madison Square Garden y Barclays Center" class="figure-image">
+                                <p class="map-caption">Figura 12. Ubicación de los estadios Madison Square Garden (azul) y Barclays Center (naranja).</p>
+                            </div>
+
+                            <h3 class="article-subsection">4.6.1 Dinámica temporal de la demanda: ciclo de tres ondas</h3>
+                            <div class="insight-box">
+                                <ul class="feature-list">
+                                    <li><strong>Fase Pre‑Partido:</strong> en las 3 horas previas, los <em>dropoffs</em> suben ~148% vs baseline. Se genera acumulación de vehículos vacíos tras dejar viajeros.</li>
+                                    <li><strong>Fase de Partido:</strong> los <em>pickups</em> aumentan ~81% durante el juego; la actividad no se detiene.</li>
+                                    <li><strong>Fase Post‑Partido:</strong> en las 3 horas posteriores, los <em>pickups</em> crecen ~53% adicional, con pico en la primera hora tras finalizar.</li>
+                                </ul>
+                            </div>
+
+                            <div class="features-grid" aria-label="Impacto NBA temporal">
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>Pickups vs Dropoffs</h3>
+                                        <span class="map-tag uber-tag">Ventanas temporales</span>
+                                    </div>
+                                    <div id="chart-figura-13" style="width: 100%; height: 520px;"></div>
+                                    <p class="map-caption">Comparación de pickups y drop offs en ambos estadios.</p>
+                                </div>
+                            </div>
+
+                            <h3 class="article-subsection">4.6.2 Impacto diferencial por ubicación: Manhattan vs Brooklyn</h3>
+                            <p>La infraestructura urbana y la calidad del transporte público moderan la demanda privada. En Manhattan (MSG) el incremento de pickups es menor por alta conectividad; en Brooklyn (Barclays) el aumento es más intenso por mayor dependencia del transporte privado.</p>
+
+                            <div class="features-grid" aria-label="Comparativa por estadio">
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3> MSG vs Barclays</h3>
+                                        <span class="map-tag taxi-tag">Elasticidad geográfica</span>
+                                    </div>
+                                    <div id="chart-figura-14" style="width: 100%; height: 500px;"></div>
+                                    <p class="map-caption">Comparación de pickups entre Madison Square Garden y Barclays Center.</p>
+                                </div>
+                            </div>
+
+                            <h3 class="article-subsection">4.6.3 Análisis competitivo: Taxi vs FHVHV</h3>
+                            <p>Aunque FHVHV lidera en volumen absoluto, los taxis tradicionales muestran resiliencia durante eventos masivos y crecimiento relativo superior bajo saturación de plataformas (tiempos de espera y precio dinámico).</p>
+
+                            <div class="features-grid" aria-label="Comparativa Taxi y FHVHV">
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>Con vs sin evento</h3>
+                                        <span class="map-tag uber-tag">Actividad relativa</span>
+                                    </div>
+                                    <div id="chart-figura-15" style="width: 100%; height: 500px;"></div>
+                                    <p class="map-caption"> Comparación de mercados de pickups y drop offs entre taxis y FHVHV con y sin evento NBA.</p>
+                                </div>
+
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>Cuota de mercado</h3>
+                                        <span class="map-tag taxi-tag">Participación</span>
+                                    </div>
+                                    <div id="chart-figura-16" style="width: 100%; height: 440px;"></div>
+                                    <p class="map-caption"> Cuota de mercado entre taxis y FHVHV con y sin evento NBA.</p>
+                                </div>
+                            </div>
+
+                            <div class="problem-box warning">
+                                <h4>4.6.4 Conclusiones operativas</h4>
+                                <ul class="feature-list">
+                                    <li><strong>Predictibilidad:</strong> “Partido NBA” es un predictor fiable (picos a -3h y +1h)</li>
+                                    <li><strong>Corrección geográfica:</strong> coeficientes de impacto mayores fuera de Manhattan</li>
+                                    <li><strong>Estrategia de flota:</strong> ventana crítica post‑partido para capturar demanda latente</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="trafico" class="content-article hidden">
+                        <div class="article-header">
+                            <h2>4.7. Análisis del tráfico</h2>
+                            <p class="article-subtitle">Congestión estructural, corredores críticos y priorización operativa</p>
+                        </div>
+
+                        <div class="article-content">
+                            <p class="lead-text">En este análisis se estudian 15.8 millones de viajes FHVHV en Nueva York (marzo de 2024) para identificar patrones estructurales de congestión y corredores críticos. Tras limpieza, se retiene el 91.65% del dataset (14.5M registros), excluyendo outliers de duración, distancia y velocidad, y derivando variables clave como velocidad media e índice de congestión local.</p>
+
+                            <h3 class="article-subsection">4.7.1 Estadísticas globales y congestión</h3>
+                            <p>La ciudad presenta saturación estructural severa: velocidad mediana de 11.47 mph frente a un flujo libre teórico de 25 mph. Para comparar zonas heterogéneas se usa un indicador normalizado con referencia local (V85), definiendo:</p>
+                            <div class="insight-box">
+                                <p><strong>Congestión_Local_Pct = (Vref − Vobs) / Vref × 100</strong></p>
+                            </div>
+
+                            <h3 class="article-subsection">4.7.2 Perfil temporal: el ciclo de la ciudad</h3>
+                            <p>Se distinguen tres regímenes: flujo libre nocturno (00:00–05:00), meseta de saturación laboral (07:00–19:00) y recuperación gradual nocturna (20:00–23:59), con nadir de velocidad alrededor de las 16:00.</p>
+
+                            <div class="features-grid" aria-label="Perfil temporal de tráfico">
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>Velocidad vs congestión</h3>
+                                        <span class="map-tag uber-tag">Ciclo horario</span>
+                                    </div>
+                                    <div id="chart-figura-17" style="width: 100%; height: 520px;"></div>
+                                    <p class="map-caption">Figura 17. Dinámica horaria comparando velocidad (mph), congestión y hora del día.</p>
+                                </div>
+
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>Heatmap semana-hora</h3>
+                                        <span class="map-tag taxi-tag">Patrón semanal</span>
+                                    </div>
+                                    <div id="chart-figura-18" style="width: 100%; height: 430px;"></div>
+                                    <p class="map-caption">Figura 18. Heatmap de congestión por hora y día de la semana.</p>
+                                </div>
+                            </div>
+
+                            <h3 class="article-subsection">4.7.3 Zonas críticas y análisis espacial</h3>
+                            <p>La ineficiencia se concentra en Manhattan y en nodos de conexión con puentes del East River, donde la demanda excede sistemáticamente la capacidad de descarga local.</p>
+
+                            <div class="card map-card">
+                                <div class="map-header">
+                                    <h3>Zonas más congestionadas</h3>
+                                    <span class="map-tag uber-tag">Ranking espacial</span>
+                                </div>
+                                <img src="images/congestion.png" alt="Mapa de zonas lentas y congestión por áreas en NYC" class="figure-image">
+                                <p class="map-caption">Figura 19. Mapa de zonas lentas: congestión (%) frente a zonas más fluidas.</p>
+                            </div>
+
+                            <h3 class="article-subsection">4.7.4 Volumen vs velocidad: paradoja de infraestructura</h3>
+                            <p>Se confirma una disociación entre volumen y velocidad: corredores de alta capacidad (LGA/JFK) sostienen throughput elevado con mejor velocidad, mientras micro‑redes del grid central colapsan con incrementos marginales de demanda.</p>
+
+                            <div class="features-grid" aria-label="Volumen y velocidad">
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>Volumen vs velocidad</h3>
+                                        <span class="map-tag taxi-tag">Color = congestión</span>
+                                    </div>
+                                    <div id="chart-figura-20" style="width: 100%; height: 560px;"></div>
+                                    <p class="map-caption">Figura 20. Número de viajes frente a velocidad mediana (color: congestión; tamaño: longitud del viaje).</p>
+                                </div>
+                            </div>
+
+                            <h3 class="article-subsection">4.7.5 Corredores OD y score de impacto</h3>
+                            <p>Se prioriza con un score de impacto: <strong>Score = Vol × %Cong</strong>. El análisis identifica corredores intra‑Manhattan de baja eficiencia temporal y alta fragilidad sistémica.</p>
+
+                            <div class="features-grid" aria-label="Corredores críticos">
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>Distancia vs velocidad</h3>
+                                        <span class="map-tag uber-tag">Top impacto</span>
+                                    </div>
+                                    <div id="chart-figura-21" style="width: 100%; height: 560px;"></div>
+                                    <p class="map-caption">Figura 21. Velocidad frente a distancia en corredores intra‑Manhattan (tamaño = volumen).</p>
+                                </div>
+
+                                <div class="card map-card">
+                                    <div class="map-header">
+                                        <h3>Corredores críticos</h3>
+                                        <span class="map-tag taxi-tag">Boxplot operativo</span>
+                                    </div>
+                                    <div id="chart-figura-22" style="width: 100%; height: 520px;"></div>
+                                    <p class="map-caption">Figura 22. Boxplot de Midtown Center–Times Sq y Penn Station–Garment District.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <article id="citas" class="content-article hidden">
+                        <div class="article-header">
+                            <h2>Citas</h2>
+                            <p class="article-subtitle">Referencias usadas</p>
+                        </div>
+
+                        <div class="article-content">
+                            <div class="citation">
+                                <p><strong>*1:</strong> Schaller Consulting — “Empty Seats, Full Streets.” (21 Dec 2017). <a href="https://schallerconsult.com/rideservices/emptyseatsfullstreets.pdf" target="_blank" rel="noopener">https://schallerconsult.com/rideservices/emptyseatsfullstreets.pdf</a>. Accessed 3 Feb 2026.</p>
+                                <p><strong>*2:</strong> New York City Taxi and Limousine Commission. (2012). Taxi medallion ownership and operation data. <a href="https://en.wikipedia.org/wiki/Taxis_of_New_York_City" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Taxis_of_New_York_City</a></p>
+                                <p><strong>*3:</strong> Página oficial de Gridwise: <a href="https://gridwise.io/es/" target="_blank" rel="noopener">https://gridwise.io/es/</a></p>
+                            </div>
+
+                            <div class="navigation-footer hidden">
+                                <div class="nav-buttons">
+                                    <a href="mercado.html" class="btn-secondary">← Anterior: Estudio de Mercado</a>
+                                    <a href="index.html" class="btn-primary">Volver al Inicio →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 NextStep AI. Inteligencia para conductores.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación lateral: estado activo en click/scroll.
+        // (El smooth-scroll general ya lo gestiona script.js con los anchors #...)
+        const sidebarLinks = Array.from(document.querySelectorAll('.content-nav a'));
+        const contentSections = Array.from(document.querySelectorAll('.content-article'));
+
+        const setActive = (id) => {
+            sidebarLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+        };
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const id = link.getAttribute('href')?.slice(1);
+                if (id) setActive(id);
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            let currentId = contentSections[0]?.id || '';
+            for (const section of contentSections) {
+                if (window.scrollY >= section.offsetTop - 220) {
+                    currentId = section.id;
+                }
+            }
+            if (currentId) setActive(currentId);
+        }, { passive: true });
+    </script>
+
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
